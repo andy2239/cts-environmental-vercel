@@ -1,0 +1,651 @@
+@import "tailwindcss";
+
+/* ===== CTS Environmental — Strategic Color Design ===== */
+/* Black for drama, Light for readability, Green for branding */
+
+:root {
+  /* ===== COLORS - BRANDING STRATEGY ===== */
+
+  /* Primary Brand Color - Forest Green */
+  --brand-primary: #22c55e;
+  --brand-light: #4ade80;
+  --brand-accent: #16a34a;
+
+  /* Black/Dark Sections (Hero, CTA) */
+  --dark-bg: #0a0c0f;
+  --dark-surface: #141820;
+  --dark-border: #2a2f3a;
+
+  /* Light Sections (About, Services, Stats) */
+  --light-bg: #f8f9fa;
+  --light-surface: #ffffff;
+  --light-border: #e5e7eb;
+  --light-text: #1f2937;
+  --light-text-secondary: #6b7280;
+
+  /* Text Colors */
+  --text-on-dark: #fafafa;
+  --text-on-dark-secondary: #a1aab8;
+  --text-on-dark-muted: #6b7280;
+
+  /* ===== ALIASES (used by sub-pages: about, contact, services) ===== */
+  --color-primary: #0a0c0f;
+  --color-secondary: #22c55e;
+  --text-primary: #fafafa;
+  --text-secondary: #a1aab8;
+  --text-muted: #6b7280;
+
+  /* Glass morphism tokens */
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-bg-light: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  /* Gradients */
+  --gradient-hero: linear-gradient(180deg, rgba(10, 12, 15, 0.4) 0%, rgba(10, 12, 15, 0.95) 100%);
+  --gradient-brand: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-accent) 100%);
+  --gradient-dark: linear-gradient(180deg, #0a0c0f 0%, #141820 100%);
+  --gradient-water: linear-gradient(180deg, #0C2D48 0%, #0A2540 100%);
+  --gradient-earth: linear-gradient(180deg, #2D1B00 0%, #0A2540 100%);
+  --gradient-sky: linear-gradient(180deg, #1c6e96 0%, #0A2540 100%);
+
+  /* Typography - using Next.js font variables */
+  --font-heading: var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+}
+
+/* ===== BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--dark-bg);
+  color: var(--light-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+h2 {
+  font-size: clamp(1.875rem, 4vw, 3rem);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+p {
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== LAYOUT ===== */
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+section {
+  position: relative;
+  width: 100%;
+}
+
+/* ===== DARK SECTIONS ===== */
+.dark-section {
+  background: var(--dark-bg);
+  color: var(--text-on-dark);
+}
+
+.dark-section p {
+  color: var(--text-on-dark-secondary);
+}
+
+/* ===== LIGHT SECTIONS ===== */
+.light-section {
+  background: var(--light-bg);
+  color: var(--light-text);
+}
+
+.light-section p {
+  color: var(--light-text-secondary);
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--light-surface);
+  border: 1px solid var(--light-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-xl);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--light-border);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.05);
+}
+
+.dark-section .card {
+  background: var(--dark-surface);
+  border-color: var(--dark-border);
+}
+
+.dark-section .card:hover {
+  border-color: var(--dark-border);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== VIDEO ===== */
+.video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* ===== WAVE DIVIDER ===== */
+.wave-divider {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  z-index: 2;
+}
+
+.wave-divider svg {
+  display: block;
+  width: 100%;
+  height: 50px;
+}
+
+/* ===== GRADIENT TEXT ===== */
+.gradient-text {
+  background: linear-gradient(90deg, #22c55e 0%, #06b6d4 50%, #22c55e 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientMove 15s linear infinite;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 0%;
+  }
+
+  100% {
+    background-position: 200% 0%;
+  }
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: var(--brand-primary);
+  color: white;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background: var(--brand-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: transparent;
+  color: var(--text-on-dark);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border: 1px solid var(--dark-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-outline:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  background: rgba(34, 197, 94, 0.05);
+}
+
+.light-section .btn-outline {
+  color: var(--light-text);
+  border-color: var(--light-border);
+}
+
+.light-section .btn-outline:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-primary);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-light);
+}
+
+/* ===== LABEL/TAG STYLE ===== */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.dark-section .label {
+  color: var(--brand-light);
+}
+
+.light-section .label {
+  color: var(--brand-accent);
+}
+
+/* ===== HERO KEYWORDS ===== */
+/*
+  Sync trick: all keywords + separator share the SAME animation-name,
+  same duration, same start time (animation-delay: 0s) so they sweep
+  in perfect unison — the browser treats them as one continuous phase.
+*/
+.hero-keywords {
+  display: inline;
+}
+
+.hero-keyword,
+.hero-separator {
+  background: linear-gradient(90deg, #22c55e 0%, #06b6d4 40%, #22c55e 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientMove 2.5s linear infinite;
+  animation-delay: 0s;
+  /* same start = same phase */
+}
+
+.hero-keyword {
+  cursor: pointer;
+  transition: filter 0.3s ease, transform 0.3s ease;
+  display: inline-block;
+  position: relative;
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+
+.hero-keyword:hover {
+  animation-play-state: paused;
+  transform: translateY(-2px);
+}
+
+.hero-keyword::after,
+.hero-keyword--air::after,
+.hero-keyword--water::after,
+.hero-keyword--soil::after {
+  display: none !important;
+  content: none !important;
+  height: 0 !important;
+  opacity: 0 !important;
+}
+
+/* Air — pale luminous sky */
+.hero-keyword--air:hover {
+  background: #bae6fd;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 18px rgba(125, 211, 252, 0.6));
+}
+
+
+/* Water — cyan */
+.hero-keyword--water:hover {
+  background: #0891b2;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 18px rgba(8, 145, 178, 0.5));
+}
+
+
+/* Soil — lime */
+.hero-keyword--soil:hover {
+  background: #8b5a2b;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 18px rgba(139, 90, 43, 0.5));
+}
+
+
+/* hero-separator is now covered by the shared .hero-keyword, .hero-separator rule above */
+
+/* ===== SERVICES TABS ===== */
+.services-tab:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* ===== GLASS MORPHISM UTILITIES ===== */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-light {
+  background: var(--glass-bg-light);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ===== NAVBAR RESPONSIVE ===== */
+.nav-desktop {
+  display: flex;
+}
+
+.nav-hamburger {
+  display: none;
+}
+
+@media (max-width: 920px) {
+  .nav-desktop {
+    display: none;
+  }
+
+  .nav-hamburger {
+    display: block;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-logo-text > span:first-child {
+    font-size: 0.9rem !important;
+  }
+
+  .nav-logo-text > span:last-child {
+    letter-spacing: 0.3em !important;
+  }
+}
+
+/* ===== RESPONSIVE OVERRIDES ===== */
+@media (max-width: 768px) {
+  .md-grid-1 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Scrub film: no pin on mobile — full narrative in normal flow,
+     static frame as background, cards stacked. */
+  .scrub-section {
+    height: auto !important;
+    min-height: 100svh;
+    padding: 4.5rem 0 3.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .scrub-intro {
+    position: relative !important;
+    inset: auto !important;
+    padding: 0 1.25rem 2.25rem !important;
+  }
+
+  .scrub-group {
+    position: relative !important;
+    inset: auto !important;
+    padding: 0 1.25rem !important;
+    gap: 1.75rem !important;
+  }
+
+  .scrub-cards {
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100%;
+  }
+
+  .scrub-cards > div {
+    width: 100% !important;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 500px) {
+  .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .sm-grid-1 {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Custom interactive card micro-interactions */
+.card:hover .view-details-link {
+  gap: 0.6rem !important;
+}
+
+/* Services Split-Pane Dashboard Layout */
+.services-dashboard-grid {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.services-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.capabilities-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .services-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .services-menu-list {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .services-menu-list > button {
+    width: auto !important;
+    flex-shrink: 0;
+  }
+  
+  .capabilities-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Services Details Card Actions Grid */
+.services-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .services-card-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Theme-aware button classes utilizing component-scoped custom properties */
+.btn-themed-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: var(--font-heading);
+  background: var(--theme-color);
+  color: #0a0c0f;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+
+.btn-themed-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--theme-glow);
+  filter: brightness(1.1);
+}
+
+.btn-themed-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: var(--font-heading);
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-themed-outline:hover {
+  border-color: var(--theme-color);
+  background: var(--theme-bg-hover);
+  color: var(--theme-color);
+  transform: translateY(-2px);
+}
+
+/* Scroll-snap removed — it conflicted with GSAP ScrollTrigger pinning
+   and produced the "jumpy" scroll feel. Motion is now driven explicitly. */
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
