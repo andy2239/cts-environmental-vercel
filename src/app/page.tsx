@@ -296,7 +296,7 @@ function AboutStrip() {
                   <div style={{ fontSize: "0.85rem", color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 500 }}>Years Excellence</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: "2.5rem", fontWeight: 700, color: "#0891b2", lineHeight: 1, fontFamily: "var(--font-heading)", marginBottom: "0.4rem" }}><CountUp end={1000} suffix="+" /></div>
+                  <div style={{ fontSize: "2.5rem", fontWeight: 700, color: "#0891b2", lineHeight: 1, fontFamily: "var(--font-heading)", marginBottom: "0.4rem" }}><CountUp end={120} suffix="+" /></div>
                   <div style={{ fontSize: "0.85rem", color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 500 }}>Projects Completed</div>
                 </div>
               </div>

@@ -138,7 +138,7 @@ export default function ContactPage() {
 
                                     try {
                                         // Submit to Formspree (free tier - no backend needed)
-                                        const response = await fetch("https://formspree.io/f/xeqgdggo", {
+                                        const response = await fetch("https://formspree.io/f/xbglpvzv", {
                                             method: "POST",
                                             body: formData,
                                             headers: {
@@ -164,22 +164,22 @@ export default function ContactPage() {
                                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.25rem" }} className="form-grid">
                                     <div>
                                         <label htmlFor="firstName" style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.9rem", color: "var(--text-secondary)" }}>First Name</label>
-                                        <input type="text" id="firstName" className="form-input" placeholder="Jane" required />
+                                        <input type="text" id="firstName" name="firstName" className="form-input" placeholder="Jane" required />
                                     </div>
                                     <div>
                                         <label htmlFor="lastName" style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.9rem", color: "var(--text-secondary)" }}>Last Name</label>
-                                        <input type="text" id="lastName" className="form-input" placeholder="Doe" required />
+                                        <input type="text" id="lastName" name="lastName" className="form-input" placeholder="Doe" required />
                                     </div>
                                 </div>
 
                                 <div>
                                     <label htmlFor="email" style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.9rem", color: "var(--text-secondary)" }}>Email Address</label>
-                                    <input type="email" id="email" className="form-input" placeholder="jane@company.com" required />
+                                    <input type="email" id="email" name="email" className="form-input" placeholder="jane@company.com" required />
                                 </div>
 
                                 <div>
                                     <label htmlFor="service" style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.9rem", color: "var(--text-secondary)" }}>Service of Interest</label>
-                                    <select id="service" className="form-input" style={{ appearance: "none" }}>
+                                    <select id="service" name="service" className="form-input" style={{ appearance: "none" }}>
                                         <option value="">General Inquiry</option>
                                         <option value="water">Water Quality & Bathymetry</option>
                                         <option value="soil">Soil & Land Contamination</option>
@@ -190,7 +190,7 @@ export default function ContactPage() {
 
                                 <div>
                                     <label htmlFor="message" style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.9rem", color: "var(--text-secondary)" }}>Message</label>
-                                    <textarea id="message" className="form-input" rows={5} placeholder="How can we help you?" required></textarea>
+                                    <textarea id="message" name="message" className="form-input" rows={5} placeholder="How can we help you?" required></textarea>
                                 </div>
 
                                 <button type="submit" className="btn-primary" style={{ width: "100%", justifyContent: "center", marginTop: "1rem" }}>

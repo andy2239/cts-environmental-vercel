@@ -31,7 +31,7 @@ function Reveal({
 
 const STATS = [
   { end: 30, suffix: "+", label: "Years Experience" },
-  { end: 1000, suffix: "+", label: "Projects Delivered" },
+  { end: 120, suffix: "+", label: "Projects Delivered" },
   { end: 9, suffix: "", label: "Service Domains" },
   { end: 24, suffix: "/7", label: "Field Response" },
 ];
