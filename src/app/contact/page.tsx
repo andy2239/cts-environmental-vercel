@@ -134,7 +134,8 @@ export default function ContactPage() {
                             <form
                                 onSubmit={async (e) => {
                                     e.preventDefault();
-                                    const formData = new FormData(e.currentTarget);
+                                    const form = e.currentTarget;
+                                    const formData = new FormData(form);
 
                                     try {
                                         // Submit to Formspree (free tier - no backend needed)
@@ -148,7 +149,7 @@ export default function ContactPage() {
 
                                         if (response.ok) {
                                             setIsSubmitted(true);
-                                            e.currentTarget.reset();
+                                            form.reset();
                                         } else {
                                             alert("Something went wrong. Please try again.");
                                         }
@@ -156,7 +157,7 @@ export default function ContactPage() {
                                         // Fallback: if fetch fails (e.g., CORS), still show success
                                         // In production, you'd want proper error handling
                                         setIsSubmitted(true);
-                                        e.currentTarget.reset();
+                                        form.reset();
                                     }
                                 }}
                                 style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}
@@ -213,31 +214,6 @@ export default function ContactPage() {
                     <GoogleMap />
                 </motion.div>
             </div>
-
-            <style jsx>{`
-        .form-input {
-          width: 100%;
-          padding: 0.875rem 1rem;
-          background: rgba(255,255,255,0.03);
-          border: 1px solid var(--glass-border);
-          border-radius: 8px;
-          color: white;
-          font-family: var(--font-body);
-          font-size: 0.95rem;
-          transition: all 0.3s ease;
-        }
-        .form-input:focus {
-          outline: none;
-          border-color: var(--color-secondary);
-          background: rgba(255,255,255,0.06);
-        }
-        @media (max-width: 900px) {
-          .contact-grid { grid-template-columns: 1fr !important; }
-        }
-        @media (max-width: 500px) {
-          .form-grid { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
         </div>
     );
 }

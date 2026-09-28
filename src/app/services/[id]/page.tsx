@@ -5,6 +5,7 @@ import Link from "next/link";
 import { categoryColors } from "@/data/categories";
 import { ArrowLeft, CheckCircle2, Phone } from "lucide-react";
 import ServiceInfographic from "@/components/ServiceInfographic";
+import QuoteRequestForm from "@/components/QuoteRequestForm";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
     const { id } = await params;
@@ -197,13 +198,7 @@ export default async function ServicePage({ params }: { params: Promise<{ id: st
                             Our {service.category} experts are ready to assist with your next project. We supply precise data and actionable solutions.
                         </p>
 
-                        <a
-                            href="mailto:sales@ctsenvironmental.com.au"
-                            className="btn-primary"
-                            style={{ width: "100%", justifyContent: "center", marginBottom: "1rem", background: themeColor, color: "#000" }}
-                        >
-                            Request a Quote
-                        </a>
+                        <QuoteRequestForm serviceName={service.title} themeColor={themeColor} />
 
                         <a
                             href="tel:0352828004"
