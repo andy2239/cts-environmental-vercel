@@ -531,6 +531,15 @@ textarea.form-input {
   .contact-grid {
     grid-template-columns: 1fr !important;
   }
+
+  .service-content-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+
+  .service-sidebar {
+    position: static !important;
+  }
 }
 
 @media (max-width: 500px) {
@@ -581,6 +590,8 @@ textarea.form-input {
     padding-bottom: 0.75rem;
     white-space: nowrap;
     -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(to right, black 88%, transparent 100%);
+    mask-image: linear-gradient(to right, black 88%, transparent 100%);
   }
   
   .services-menu-list > button {

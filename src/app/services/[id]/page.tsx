@@ -134,7 +134,7 @@ export default async function ServicePage({ params }: { params: Promise<{ id: st
 
             {/* Content Section - Fixed grid using inline styles instead of Tailwind classes */}
             <div className="section-container" style={{ padding: "4rem 1.5rem 6rem" }}>
-                <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "4rem", alignItems: "start" }}>
+                <div className="service-content-grid" style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "4rem", alignItems: "start" }}>
                     {/* Main Description */}
                     <div>
                         <h2 style={{ marginBottom: "1.5rem", fontSize: "2rem", color: "var(--text-primary)" }}>Overview</h2>
@@ -186,7 +186,7 @@ export default async function ServicePage({ params }: { params: Promise<{ id: st
 
                     {/* Sidebar */}
                     <div
-                        className="glass"
+                        className="glass service-sidebar"
                         style={{
                             padding: "2rem",
                             position: "sticky",
