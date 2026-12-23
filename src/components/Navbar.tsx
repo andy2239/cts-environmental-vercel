@@ -25,6 +25,14 @@ export default function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    /* A link to the page you are already on doesn't move the page, so scroll up ourselves. */
+    const scrollTopIfCurrent = (href: string) => (e: React.MouseEvent) => {
+        if (href !== pathname || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        // Wait for the mobile menu to close first, or its animation cuts the scroll short.
+        setTimeout(() => window.scrollTo({ top: 0 }), isMobileOpen ? 400 : 0);
+    };
+
     return (
         <>
             <motion.nav
@@ -56,7 +64,7 @@ export default function Navbar() {
                 <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 1.5rem", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
 
                     {/* Logo — mark goes white → brand green once nav turns solid; text stays white */}
-                    <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "0.7rem", minWidth: 0 }}>
+                    <Link href="/" onClick={scrollTopIfCurrent("/")} style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "0.7rem", minWidth: 0 }}>
                         <img
                             src="/logo-mark.webp"
                             alt="CTS Environmental logo"
@@ -84,6 +92,7 @@ export default function Navbar() {
                             <Link
                                 key={link.href}
                                 href={link.href}
+                                onClick={scrollTopIfCurrent(link.href)}
                                 style={{
                                     textDecoration: "none",
                                     color: "rgba(255,255,255,0.88)",
@@ -150,7 +159,10 @@ export default function Navbar() {
                                 <motion.div key={link.href} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1 }}>
                                     <Link
                                         href={link.href}
-                                        onClick={() => setIsMobileOpen(false)}
+                                        onClick={(e) => {
+                                            setIsMobileOpen(false);
+                                            scrollTopIfCurrent(link.href)(e);
+                                        }}
                                         style={{
                                             display: "block",
                                             padding: "0.75rem 0",
