@@ -6,6 +6,7 @@ import { Waves, Mountain, Wind, ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { categoryColors } from "@/data/categories";
 import { servicesData } from "@/data/services";
+import { useLiteMedia, posterFor } from "@/components/useLiteMedia";
 
 /* ────────── DATA ────────── */
 
@@ -39,6 +40,7 @@ const allServices = servicesData.map((s) => ({
 
 export default function ServicesPage() {
     const [activeTab, setActiveTab] = useState("water");
+    const lite = useLiteMedia();
 
     const activeCategory = categories.find((c) => c.id === activeTab) || categories[0];
     const filteredServices = allServices.filter((s) => s.category === activeTab);
@@ -62,15 +64,17 @@ export default function ServicesPage() {
             {/* Cinematic video layer (subtle, sits behind content) */}
             <div style={{ position: "fixed", inset: 0, zIndex: -1, overflow: "hidden" }}>
                 <video
+                    key={lite ? "still" : "video"}
+                    poster={posterFor("/videos/Services_Aerial_Loop.mp4")}
                     autoPlay
                     muted
                     loop
                     playsInline
                     style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.55 }}
                 >
-                    <source src="/videos/Services_Aerial_Loop.mp4" type="video/mp4" />
+                    {!lite && <source src="/videos/Services_Aerial_Loop.mp4" type="video/mp4" />}
                     {/* Fallback to an existing clip until the dedicated loop is added */}
-                    <source src="/videos/Australian_Bushland_River_Drone.mp4" type="video/mp4" />
+                    {!lite && <source src="/videos/Australian_Bushland_River_Drone.mp4" type="video/mp4" />}
                 </video>
                 <motion.div
                     animate={{ background: activeCategory.bgGradient }}

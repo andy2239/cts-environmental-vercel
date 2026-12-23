@@ -3,8 +3,9 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "Privacy Policy | CTS Environmental",
+    title: "Privacy Policy",
     description: "Privacy Policy for CTS Environmental - how we collect, use, and protect your personal information.",
+    alternates: { canonical: "/privacy-policy" },
 };
 
 export default function PrivacyPolicyPage() {
@@ -121,7 +122,7 @@ export default function PrivacyPolicyPage() {
                             Email: <a href="mailto:sales@ctsenvironmental.com.au" style={{ color: "var(--color-secondary)", textDecoration: "underline" }}>sales@ctsenvironmental.com.au</a>
                         </p>
                         <p style={{ marginBottom: "0.5rem" }}>
-                            Phone: 1300 085 028
+                            Phone: +61 412 603 423
                         </p>
                         <p style={{ marginBottom: "0.5rem" }}>
                             Address: 5-7 Brentwood Way, Waurn Ponds, Victoria 3216, Australia

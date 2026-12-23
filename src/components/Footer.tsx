@@ -10,10 +10,10 @@ export default function Footer() {
                 {/* Brand */}
                 <div>
                     <div style={{ marginBottom: "1rem" }}>
-                        <img src="/logo-full-white.png" alt="CTS Environmental Logo" style={{ width: "100%", maxWidth: "260px", height: "auto" }} />
+                        <img src="/logo-full-white.webp" alt="CTS Environmental Logo" style={{ width: "100%", maxWidth: "260px", height: "auto" }} />
                     </div>
                     <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "0.9rem", lineHeight: "1.7" }}>
-                        Your solution focused, environmental partner. Providing expert air, water, soil and OH&S consulting services across Victoria for over 30 years.
+                        Your solution focused, environmental partner. Providing expert air, water, soil and OH&S consulting services across Australia and New Zealand for over 50 years.
                     </p>
                 </div>
 
@@ -50,6 +50,7 @@ export default function Footer() {
                         { name: "Groundwater & Hydrogeology", href: "/services/groundwater" },
                         { name: "Drone Surveying & Mapping", href: "/services/drone-mapping" },
                         { name: "Soil & Contaminated Land", href: "/services/contaminated-land" },
+                        { name: "Air Quality, Odour, Dust & Noise", href: "/services/air-quality" },
                         { name: "Occupational Hygiene", href: "/services/occupational-hygiene" },
                     ].map((link) => (
                         <Link
@@ -70,13 +71,13 @@ export default function Footer() {
                         Contact Us — 24/7
                     </h4>
                     <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                        <a href="tel:+61412603423" style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "rgba(255,255,255,0.85)", textDecoration: "none", fontSize: "0.9rem" }}>
+                            <Phone size={16} style={{ color: "rgba(255,255,255,0.6)" }} />
+                            +61 412 603 423
+                        </a>
                         <a href="tel:1300085028" style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "rgba(255,255,255,0.85)", textDecoration: "none", fontSize: "0.9rem" }}>
                             <Phone size={16} style={{ color: "rgba(255,255,255,0.6)" }} />
-                            1300085028
-                        </a>
-                        <a href="tel:0352828004" style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "rgba(255,255,255,0.85)", textDecoration: "none", fontSize: "0.9rem" }}>
-                            <Phone size={16} style={{ color: "rgba(255,255,255,0.6)" }} />
-                            (03) 5282 8004
+                            1300 085 028
                         </a>
                         <a href="mailto:sales@ctsenvironmental.com.au" style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "rgba(255,255,255,0.85)", textDecoration: "none", fontSize: "0.9rem" }}>
                             <Mail size={16} style={{ color: "rgba(255,255,255,0.6)" }} />
@@ -84,7 +85,7 @@ export default function Footer() {
                         </a>
                         <div style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem", color: "rgba(255,255,255,0.7)", fontSize: "0.9rem" }}>
                             <MapPin size={16} style={{ color: "rgba(255,255,255,0.6)", marginTop: "3px", flexShrink: 0 }} />
-                            5-7 brentwood way waurn ponds vic 3216
+                            5–7 Brentwood Way, Waurn Ponds VIC 3216
                         </div>
                     </div>
                 </div>

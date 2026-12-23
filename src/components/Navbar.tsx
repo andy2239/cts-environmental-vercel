@@ -58,7 +58,7 @@ export default function Navbar() {
                     {/* Logo — mark goes white → brand green once nav turns solid; text stays white */}
                     <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "0.7rem", minWidth: 0 }}>
                         <img
-                            src="/logo-mark.png"
+                            src="/logo-mark.webp"
                             alt="CTS Environmental logo"
                             style={{
                                 height: "42px",
@@ -100,7 +100,7 @@ export default function Navbar() {
                             </Link>
                         ))}
                         <Link
-                            href="tel:1300085028"
+                            href="tel:+61412603423"
                             style={{
                                 padding: "0.5rem 1.125rem",
                                 fontSize: "0.875rem",
@@ -116,7 +116,7 @@ export default function Navbar() {
                             }}
                         >
                             <Phone size={14} />
-                            1300085028
+                            +61 412 603 423
                         </Link>
                     </div>
 
@@ -166,7 +166,7 @@ export default function Navbar() {
                                 </motion.div>
                             ))}
                             <Link
-                                href="tel:1300085028"
+                                href="tel:+61412603423"
                                 style={{
                                     marginTop: "1rem",
                                     padding: "0.75rem",

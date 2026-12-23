@@ -7,18 +7,30 @@ import { ArrowLeft, CheckCircle2, Phone } from "lucide-react";
 import ServiceInfographic from "@/components/ServiceInfographic";
 import QuoteRequestForm from "@/components/QuoteRequestForm";
 
+/* Search results show about 155 characters, so use the first sentence
+   and trim it at a word boundary if it is still too long. */
+function shortDescription(text: string, max = 155): string {
+    const first = text.split(/(?<=\.)\s/)[0].trim();
+    if (first.length <= max) return first;
+    const cut = first.slice(0, max - 1);
+    return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:—–-]\s*$/, "") + "…";
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
     const { id } = await params;
     const service = servicesData.find(s => s.id === id);
     if (!service) {
         return {
-            title: "Service Not Found | CTS Environmental",
+            title: "Service Not Found",
             description: "Environmental consulting services from CTS Environmental.",
         };
     }
+    const description = shortDescription(service.description);
     return {
-        title: `${service.title} | ${service.tagline}`,
-        description: service.description,
+        title: service.title,
+        description,
+        alternates: { canonical: `/services/${service.id}` },
+        openGraph: { url: `/services/${service.id}`, title: `${service.title} | CTS Environmental`, description, images: ["/og-image.jpg"] },
         keywords: [service.category, "environmental consulting", service.title.toLowerCase().replace(/\s+/g, ",")],
     };
 }
@@ -43,12 +55,12 @@ export default async function ServicePage({ params }: { params: Promise<{ id: st
     // Domain hero still (crisp, no human imagery)
     const heroImage =
         service.id === "drone-mapping"
-            ? "/images/drone.png"
+            ? "/images/drone.webp"
             : service.category === "water"
-                ? "/images/water.png"
+                ? "/images/water.webp"
                 : service.category === "soil"
-                    ? "/images/soil.png"
-                    : "/images/air.png";
+                    ? "/images/soil.webp"
+                    : "/images/air.webp";
     const themeGradient =
         service.category === "water"
             ? "var(--gradient-water)"
@@ -201,7 +213,7 @@ export default async function ServicePage({ params }: { params: Promise<{ id: st
                         <QuoteRequestForm serviceName={service.title} themeColor={themeColor} />
 
                         <a
-                            href="tel:0352828004"
+                            href="tel:+61412603423"
                             className="btn-outline"
                             style={{ width: "100%", justifyContent: "center" }}
                         >

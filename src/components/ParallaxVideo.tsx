@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { useLiteMedia, posterFor } from "@/components/useLiteMedia";
 
 /* ============================================================
    Subtle parallax background video. Oversized 120% so a gentle
@@ -24,10 +25,13 @@ export default function ParallaxVideo({
     offset: ["start end", "end start"],
   });
   const y = useTransform(scrollYProgress, [0, 1], [`-${strength}%`, `${strength}%`]);
+  const lite = useLiteMedia();
 
   return (
     <div ref={ref} style={{ position: "absolute", inset: 0, overflow: "hidden", zIndex: 0 }}>
       <motion.video
+        key={lite ? "still" : "video"}
+        poster={posterFor(src)}
         autoPlay
         muted
         loop
@@ -43,8 +47,8 @@ export default function ParallaxVideo({
           willChange: "transform",
         }}
       >
-        <source src={src} type="video/mp4" />
-        {fallbackSrc && <source src={fallbackSrc} type="video/mp4" />}
+        {!lite && <source src={src} type="video/mp4" />}
+        {!lite && fallbackSrc && <source src={fallbackSrc} type="video/mp4" />}
       </motion.video>
     </div>
   );

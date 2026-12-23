@@ -8,6 +8,7 @@ import { servicesData } from "@/data/services";
 import ScrollScrubFilm from "@/components/ScrollScrubFilm";
 import ParallaxVideo from "@/components/ParallaxVideo";
 import CountUp from "@/components/CountUp";
+import { useLiteMedia, posterFor } from "@/components/useLiteMedia";
 import {
   Droplets,
   Wind,
@@ -103,6 +104,7 @@ function AnimatedSection({
 /* ────────── HERO SECTION (DARK) ────────── */
 
 function HeroSection({ onCategoryClick }: { onCategoryClick: (cat: CategoryKey) => void }) {
+  const lite = useLiteMedia();
   return (
     <section className="dark-section"
       style={{
@@ -116,8 +118,16 @@ function HeroSection({ onCategoryClick }: { onCategoryClick: (cat: CategoryKey) 
       }}
     >
       {/* Video Background */}
-      <video autoPlay muted loop playsInline className="video-bg">
-        <source src="/videos/Australian_Bushland_River_Drone.mp4" type="video/mp4" />
+      <video
+        key={lite ? "still" : "video"}
+        poster={posterFor("/videos/Australian_Bushland_River_Drone.mp4")}
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="video-bg"
+      >
+        {!lite && <source src="/videos/Australian_Bushland_River_Drone.mp4" type="video/mp4" />}
       </video>
 
       {/* Overlay */}
@@ -182,7 +192,7 @@ function HeroSection({ onCategoryClick }: { onCategoryClick: (cat: CategoryKey) 
             marginBottom: "2.5rem",
           }}
         >
-          Expert environmental consulting, monitoring, and compliance auditing services across Australia. Backed by 30+ years of technical experience.
+          Expert environmental consulting, monitoring, and compliance auditing services across Australia and New Zealand. Backed by 50+ years of technical experience.
         </motion.p>
 
         <motion.div
@@ -194,7 +204,7 @@ function HeroSection({ onCategoryClick }: { onCategoryClick: (cat: CategoryKey) 
           <Link href="/services" className="btn-primary">
             Explore Our Services <ArrowRight size={18} />
           </Link>
-          <a href="tel:0352828004" className="btn-outline">
+          <a href="tel:+61412603423" className="btn-outline">
             <Phone size={18} /> Call Us Now
           </a>
         </motion.div>
@@ -215,6 +225,7 @@ const ABOUT_VIDEOS = [
 ];
 
 function AboutStrip() {
+  const lite = useLiteMedia();
   const [currentVideoContent, setCurrentVideoContent] = useState(ABOUT_VIDEOS[4]); // Start with the cinematic one
 
   useEffect(() => {
@@ -270,13 +281,13 @@ function AboutStrip() {
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/logo-full-white.png"
+                src="/logo-full-white.webp"
                 alt="CTS Environmental — Air Water Soil"
                 style={{ width: "100%", maxWidth: "440px", height: "auto", display: "block", marginBottom: "1.75rem" }}
               />
               <p style={{ marginBottom: "1.5rem", color: "#d1d5db", lineHeight: 1.6 }}>
                 CTS Environmental Pty. Ltd. is a Geelong-based environmental consultancy
-                operating throughout Australia with a focus on Air, Water, Soil and OH&amp;S.
+                operating throughout Australia and New Zealand with a focus on Air, Water, Soil and OH&amp;S.
                 As an employee-owned organisation, we&apos;ve successfully completed over 1,000
                 projects for major industries, government agencies, and institutional facilities.
               </p>
@@ -292,11 +303,11 @@ function AboutStrip() {
                 }}
               >
                 <div>
-                  <div style={{ fontSize: "2.5rem", fontWeight: 700, color: "#4ade80", lineHeight: 1, fontFamily: "var(--font-heading)", marginBottom: "0.4rem" }}><CountUp end={30} suffix="+" /></div>
+                  <div style={{ fontSize: "2.5rem", fontWeight: 700, color: "#4ade80", lineHeight: 1, fontFamily: "var(--font-heading)", marginBottom: "0.4rem" }}><CountUp end={50} suffix="+" /></div>
                   <div style={{ fontSize: "0.85rem", color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 500 }}>Years Excellence</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: "2.5rem", fontWeight: 700, color: "#0891b2", lineHeight: 1, fontFamily: "var(--font-heading)", marginBottom: "0.4rem" }}><CountUp end={120} suffix="+" /></div>
+                  <div style={{ fontSize: "2.5rem", fontWeight: 700, color: "#0891b2", lineHeight: 1, fontFamily: "var(--font-heading)", marginBottom: "0.4rem" }}><CountUp end={1000} suffix="+" /></div>
                   <div style={{ fontSize: "0.85rem", color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 500 }}>Projects Completed</div>
                 </div>
               </div>
@@ -318,14 +329,15 @@ function AboutStrip() {
               }}
             >
               <video
-                key={currentVideoContent} // Add key to force reload on src change
+                key={`${currentVideoContent}-${lite ? "still" : "video"}`} // Add key to force reload on src change
+                poster={posterFor(currentVideoContent)}
                 autoPlay
                 muted
                 loop
                 playsInline
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
               >
-                <source src={currentVideoContent} type="video/mp4" />
+                {!lite && <source src={currentVideoContent} type="video/mp4" />}
               </video>
               <div
                 style={{
@@ -341,7 +353,7 @@ function AboutStrip() {
                 }}
               >
                 <p style={{ fontSize: "0.875rem", color: "#e5e7eb" }}>
-                  <strong style={{ color: "#4ade80" }}>Servicing all of Australia</strong> — From
+                  <strong style={{ color: "#4ade80" }}>Servicing all of Australia and New Zealand</strong> — From
                   regional areas to major cities
                 </p>
               </div>
@@ -666,7 +678,7 @@ function CTASection() {
             Need Reliable <span className="gradient-text">Environmental Data?</span>
           </h2>
           <p style={{ marginBottom: "1.5rem", fontSize: "1.0625rem" }}>
-            From heavy industry and petrochemical facilities to municipal councils and defense sites, CTS Environmental provides rapid-response environmental testing, compliance auditing, and continuous monitoring.
+            From heavy industry and petrochemical facilities to municipal councils and defence sites, CTS Environmental provides rapid-response environmental testing, compliance auditing, and continuous monitoring.
           </p>
 
           {/* Industry tags */}
@@ -682,8 +694,8 @@ function CTASection() {
             <Link href="/contact" className="btn-primary">
               Get in Touch <ArrowRight size={18} />
             </Link>
-            <a href="tel:1300085028" className="btn-outline">
-              <Phone size={18} /> 1300 085 028
+            <a href="tel:+61412603423" className="btn-outline">
+              <Phone size={18} /> +61 412 603 423
             </a>
           </div>
         </AnimatedSection>

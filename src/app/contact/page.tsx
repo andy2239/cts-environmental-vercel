@@ -56,10 +56,8 @@ export default function ContactPage() {
                                 </div>
                                 <div>
                                     <h3 style={{ fontSize: "1.1rem", marginBottom: "0.25rem" }}>Phone (24/7)</h3>
-                                    <a href="tel:1300085028" style={{ display: "block", color: "var(--text-secondary)", textDecoration: "none", paddingBottom: "0.25rem" }}>1300085028</a>
-                                    <a href="tel:0352828004" style={{ display: "block", color: "var(--text-secondary)", textDecoration: "none", paddingBottom: "0.25rem" }}>(03) 5282 8004</a>
-                                    <a href="tel:0352828475" style={{ display: "block", color: "var(--text-secondary)", textDecoration: "none", paddingBottom: "0.25rem" }}>(03) 5282 8475</a>
-                                    <a href="tel:0412603423" style={{ display: "block", color: "var(--text-secondary)", textDecoration: "none" }}>0412 603 423 (Mobile)</a>
+                                    <a href="tel:+61412603423" style={{ display: "block", color: "var(--text-secondary)", textDecoration: "none", paddingBottom: "0.25rem" }}>+61 412 603 423 (Mobile)</a>
+                                    <a href="tel:1300085028" style={{ display: "block", color: "var(--text-secondary)", textDecoration: "none" }}>1300 085 028</a>
                                 </div>
                             </div>
 
@@ -82,7 +80,7 @@ export default function ContactPage() {
                                 <div>
                                     <h3 style={{ fontSize: "1.1rem", marginBottom: "0.25rem" }}>Office Location</h3>
                                     <p style={{ color: "var(--text-secondary)", lineHeight: 1.5 }}>
-                                        5-7 brentwood way waurn ponds vic 3216<br />
+                                        5–7 Brentwood Way, Waurn Ponds VIC 3216<br />
                                         Australia
                                     </p>
                                 </div>

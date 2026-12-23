@@ -30,8 +30,8 @@ function Reveal({
 }
 
 const STATS = [
-  { end: 30, suffix: "+", label: "Years Experience" },
-  { end: 120, suffix: "+", label: "Projects Delivered" },
+  { end: 50, suffix: "+", label: "Years Experience" },
+  { end: 1000, suffix: "+", label: "Projects Delivered" },
   { end: 9, suffix: "", label: "Service Domains" },
   { end: 24, suffix: "/7", label: "Field Response" },
 ];
@@ -44,9 +44,9 @@ const VALUES = [
 ];
 
 const DOMAINS = [
-  { title: "Air & Environment", img: "/images/air.png", color: "#7dd3fc", icon: Wind, tab: "air", line: "Air quality, odour, dust, silica, noise and occupational hygiene." },
-  { title: "Water", img: "/images/water.png", color: "#0891b2", icon: Droplets, line: "Water, wastewater, groundwater, hydrometry and hydrographic survey.", tab: "water" },
-  { title: "Soil & Land", img: "/images/soil.png", color: "#a16207", icon: Mountain, line: "Contaminated land, soil investigation, waste, landfill and recovery.", tab: "soil" },
+  { title: "Air & Environment", img: "/images/air.webp", color: "#7dd3fc", icon: Wind, tab: "air", line: "Air quality, odour, dust, silica, noise and occupational hygiene." },
+  { title: "Water", img: "/images/water.webp", color: "#0891b2", icon: Droplets, line: "Water, wastewater, groundwater, hydrometry and hydrographic survey.", tab: "water" },
+  { title: "Soil & Land", img: "/images/soil.webp", color: "#a16207", icon: Mountain, line: "Contaminated land, soil investigation, waste, landfill and recovery.", tab: "soil" },
 ];
 
 function AboutHero() {
@@ -62,7 +62,7 @@ function AboutHero() {
     >
       <motion.div style={{ y, position: "absolute", inset: "-10% 0", zIndex: 0 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/water.png" alt="" aria-hidden="true" style={{ width: "100%", height: "120%", objectFit: "cover", opacity: 0.35 }} />
+        <img src="/images/water.webp" alt="" aria-hidden="true" style={{ width: "100%", height: "120%", objectFit: "cover", opacity: 0.35 }} />
       </motion.div>
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,10,12,0.7) 0%, rgba(8,10,12,0.92) 100%)", zIndex: 1 }} />
 
@@ -75,7 +75,7 @@ function AboutHero() {
           </h1>
           <p style={{ color: "#cbd5e1", fontSize: "1.2rem", maxWidth: "680px", margin: "0 auto", lineHeight: 1.7 }}>
             A Geelong-based, employee-owned consultancy delivering practical, field-based
-            environmental, hygiene and spatial services across Australia.
+            environmental, hygiene and spatial services across Australia and New Zealand.
           </p>
         </Reveal>
       </div>
@@ -124,7 +124,7 @@ export default function AboutPage() {
                   unnecessary complexity.
                 </p>
                 <p>
-                  With more than 30 years of experience and over 1,000 projects completed, we help
+                  With more than 50 years of experience and over 1,000 projects completed, we help
                   clients understand site conditions, identify risks, meet regulatory and approval
                   obligations, and make informed decisions based on reliable data.
                 </p>
@@ -141,7 +141,7 @@ export default function AboutPage() {
 
             <Reveal delay={0.15}>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
-                {["/images/water.png", "/images/air.png", "/images/soil.png", "/images/drone.png"].map((src, i) => (
+                {["/images/water.webp", "/images/air.webp", "/images/soil.webp", "/images/drone.webp"].map((src, i) => (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
                     key={src}

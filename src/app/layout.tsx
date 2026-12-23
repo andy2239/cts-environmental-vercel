@@ -17,10 +17,16 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+const SITE_URL = "https://www.ctsenvironmental.com.au";
+
 export const metadata: Metadata = {
-  title: "CTS Environmental | Air, Water & Soil Consultants | 24/7",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "CTS Environmental | Air, Water & Soil Consultants | 24/7",
+    template: "%s | CTS Environmental",
+  },
   description:
-    "CTS Environmental Pty. Ltd. — Geelong-based environmental consultancy providing air quality monitoring, water testing, soil remediation, and OH&S services across Victoria. 30+ years, 1000+ projects. Available 24/7.",
+    "CTS Environmental Pty. Ltd. — Geelong-based environmental consultancy providing air quality monitoring, water testing, soil remediation, and OH&S services across Australia and New Zealand. 50+ years, 1,000+ projects. Available 24/7.",
   keywords: [
     "environmental consulting",
     "air quality monitoring",
@@ -28,10 +34,63 @@ export const metadata: Metadata = {
     "soil remediation",
     "Geelong",
     "Victoria",
+    "Australia",
+    "New Zealand",
     "CTS Environmental",
     "environmental compliance",
     "contaminated land assessment",
     "bathymetric mapping",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_AU",
+    url: SITE_URL,
+    siteName: "CTS Environmental",
+    title: "CTS Environmental | Air, Water & Soil Consultants",
+    description:
+      "Geelong-based environmental consultancy for air, water, soil and occupational hygiene. Field monitoring, investigation and compliance reporting.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "CTS Environmental — Air, Water, Soil" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CTS Environmental | Air, Water & Soil Consultants",
+    description:
+      "Geelong-based environmental consultancy for air, water, soil and occupational hygiene.",
+    images: ["/og-image.jpg"],
+  },
+};
+
+/* Business details for Google (LocalBusiness structured data).
+   Keep these in sync with the contact details shown on the site. */
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "CTS Environmental Pty. Ltd.",
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo-full.png`,
+  image: `${SITE_URL}/og-image.jpg`,
+  telephone: "+61 412 603 423",
+  email: "sales@ctsenvironmental.com.au",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "5–7 Brentwood Way",
+    addressLocality: "Waurn Ponds",
+    addressRegion: "VIC",
+    postalCode: "3216",
+    addressCountry: "AU",
+  },
+  areaServed: [
+    { "@type": "Country", name: "Australia" },
+    { "@type": "Country", name: "New Zealand" },
+  ],
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:00",
+      closes: "17:00",
+    },
   ],
 };
 
@@ -86,6 +145,10 @@ export default function RootLayout({
         </Script>
       </head>
       <body suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }}
+        />
         <Navbar />
         <main>{children}</main>
         <Footer />
