@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Clock, CheckCircle2 } from "lucide-react";
-import GoogleMap from "@/components/GoogleMap";
+import { PHONE, PHONE_HREF, MOBILE, MOBILE_HREF, EMAIL, ABN } from "@/data/contact";
 
 export default function ContactPage() {
     const [isSubmitted, setIsSubmitted] = useState(false);
@@ -19,7 +19,7 @@ export default function ContactPage() {
                         transition={{ duration: 0.8 }}
                         style={{ marginBottom: "1rem" }}
                     >
-                        Get in Touch
+                        Let&apos;s talk
                     </motion.h1>
                     <motion.p
                         initial={{ opacity: 0, y: 30 }}
@@ -27,7 +27,7 @@ export default function ContactPage() {
                         transition={{ duration: 0.8, delay: 0.1 }}
                         style={{ color: "var(--text-secondary)", fontSize: "1.1rem", maxWidth: "600px", margin: "0 auto" }}
                     >
-                        Our team of environmental consultants and technicians are available 24/7 to assist with your project requirements or emergency response needs.
+                        Got a question, a deadline or something urgent? Call, email or send us a message and a real person will get back to you. For urgent field response, call {PHONE}.
                     </motion.p>
                 </div>
 
@@ -55,9 +55,9 @@ export default function ContactPage() {
                                     <Phone size={24} />
                                 </div>
                                 <div>
-                                    <h3 style={{ fontSize: "1.1rem", marginBottom: "0.25rem" }}>Phone (24/7)</h3>
-                                    <a href="tel:+61412603423" style={{ display: "block", color: "var(--text-secondary)", textDecoration: "none", paddingBottom: "0.25rem" }}>+61 412 603 423 (Mobile)</a>
-                                    <a href="tel:1300085028" style={{ display: "block", color: "var(--text-secondary)", textDecoration: "none" }}>1300 085 028</a>
+                                    <h3 style={{ fontSize: "1.1rem", marginBottom: "0.25rem" }}>Phone</h3>
+                                    <a href={PHONE_HREF} style={{ display: "block", color: "var(--text-secondary)", textDecoration: "none", paddingBottom: "0.25rem" }}>{PHONE}</a>
+                                    <a href={MOBILE_HREF} style={{ display: "block", color: "var(--text-secondary)", textDecoration: "none" }}>{MOBILE} (Mobile)</a>
                                 </div>
                             </div>
 
@@ -67,7 +67,7 @@ export default function ContactPage() {
                                     <Mail size={24} />
                                 </div>
                                 <div>
-                                    <h3 style={{ fontSize: "1.1rem", marginBottom: "0.25rem" }}>Email Inquiries</h3>
+                                    <h3 style={{ fontSize: "1.1rem", marginBottom: "0.25rem" }}>Email Enquiries</h3>
                                     <a href="mailto:sales@ctsenvironmental.com.au" style={{ color: "var(--text-secondary)", textDecoration: "none" }}>sales@ctsenvironmental.com.au</a>
                                 </div>
                             </div>
@@ -80,8 +80,8 @@ export default function ContactPage() {
                                 <div>
                                     <h3 style={{ fontSize: "1.1rem", marginBottom: "0.25rem" }}>Office Location</h3>
                                     <p style={{ color: "var(--text-secondary)", lineHeight: 1.5 }}>
-                                        5–7 Brentwood Way, Waurn Ponds VIC 3216<br />
-                                        Australia
+                                        5-7 Brentwood Way, Waurn Ponds VIC 3216<br />
+                                        ABN {ABN}
                                     </p>
                                 </div>
                             </div>
@@ -95,7 +95,7 @@ export default function ContactPage() {
                                     <h3 style={{ fontSize: "1.1rem", marginBottom: "0.25rem" }}>Operating Hours</h3>
                                     <p style={{ color: "var(--text-secondary)", lineHeight: 1.5 }}>
                                         Standard: Monday – Friday, 8:00am – 5:00pm<br />
-                                        Emergency / Field Response: <strong style={{ color: "var(--color-secondary)" }}>24/7 Available</strong>
+                                        <strong style={{ color: "var(--color-secondary)" }}>Urgent field response available</strong>
                                     </p>
                                 </div>
                             </div>
@@ -149,7 +149,7 @@ export default function ContactPage() {
                                             setIsSubmitted(true);
                                             form.reset();
                                         } else {
-                                            alert("Something went wrong. Please try again.");
+                                            alert(`Something went wrong. Please try again, or call ${PHONE}.`);
                                         }
                                     } catch (error) {
                                         // Fallback: if fetch fails (e.g., CORS), still show success
@@ -177,13 +177,32 @@ export default function ContactPage() {
                                 </div>
 
                                 <div>
+                                    <label htmlFor="phone" style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.9rem", color: "var(--text-secondary)" }}>Phone</label>
+                                    <input type="tel" id="phone" name="phone" className="form-input" placeholder="04XX XXX XXX" />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="company" style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.9rem", color: "var(--text-secondary)" }}>Company</label>
+                                    <input type="text" id="company" name="company" className="form-input" placeholder="Company name" />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="siteSuburb" style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.9rem", color: "var(--text-secondary)" }}>Site Suburb</label>
+                                    <input type="text" id="siteSuburb" name="siteSuburb" className="form-input" placeholder="e.g. Waurn Ponds" />
+                                </div>
+
+                                <div>
                                     <label htmlFor="service" style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.9rem", color: "var(--text-secondary)" }}>Service of Interest</label>
                                     <select id="service" name="service" className="form-input" style={{ appearance: "none" }}>
-                                        <option value="">General Inquiry</option>
-                                        <option value="water">Water Quality & Bathymetry</option>
-                                        <option value="soil">Soil & Land Contamination</option>
-                                        <option value="air">Air Quality & Noise</option>
-                                        <option value="specialist">Cooling Towers / Other</option>
+                                        <option value="">General Enquiry</option>
+                                        <option value="Water & Wastewater">Water &amp; Wastewater</option>
+                                        <option value="Groundwater">Groundwater</option>
+                                        <option value="Hydrometry & Bathymetry">Hydrometry &amp; Bathymetry</option>
+                                        <option value="Soil & Contaminated Land">Soil &amp; Contaminated Land</option>
+                                        <option value="Drone Surveying">Drone Surveying</option>
+                                        <option value="Occupational Hygiene">Occupational Hygiene</option>
+                                        <option value="Air Quality & Noise">Air Quality &amp; Noise</option>
+                                        <option value="Cooling Towers & RMP">Cooling Towers &amp; RMP</option>
                                     </select>
                                 </div>
 
@@ -193,24 +212,12 @@ export default function ContactPage() {
                                 </div>
 
                                 <button type="submit" className="btn-primary" style={{ width: "100%", justifyContent: "center", marginTop: "1rem" }}>
-                                    Submit Inquiry
+                                    Send message
                                 </button>
                             </form>
                         )}
                     </motion.div>
                 </div>
-
-                {/* Map */}
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-80px" }}
-                    transition={{ duration: 0.7 }}
-                    style={{ marginTop: "4rem" }}
-                >
-                    <h2 style={{ fontSize: "1.75rem", marginBottom: "1.5rem" }}>Find Us</h2>
-                    <GoogleMap />
-                </motion.div>
             </div>
         </div>
     );

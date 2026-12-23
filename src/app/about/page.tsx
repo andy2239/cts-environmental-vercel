@@ -29,18 +29,31 @@ function Reveal({
   );
 }
 
-const STATS = [
-  { end: 50, suffix: "+", label: "Years Experience" },
+const STATS: { end?: number; suffix?: string; text?: string; label: string }[] = [
+  { end: 20, suffix: "+", label: "Years Experience" },
   { end: 1000, suffix: "+", label: "Projects Delivered" },
-  { end: 9, suffix: "", label: "Service Domains" },
-  { end: 24, suffix: "/7", label: "Field Response" },
+  { end: 3, label: "Service Areas" },
+  { text: "Fast", label: "Field Response" },
 ];
 
 const VALUES = [
-  { icon: Users, title: "Employee Owned", desc: "Deeply invested in the quality of our work and the success of every client." },
-  { icon: Clock, title: "24/7 Availability", desc: "Environmental issues don't keep office hours. Neither do we." },
-  { icon: Shield, title: "Compliance Driven", desc: "Defensible technical data that meets EPA and regulatory requirements." },
-  { icon: CheckCircle2, title: "Australian Expertise", desc: "Deep knowledge of national regulations and local environmental conditions." },
+  { icon: Users, title: "Employee-owned", desc: "We're personally invested in every project." },
+  { icon: Clock, title: "Here when it matters", desc: "Routine work during business hours, and urgent field response when something can't wait." },
+  { icon: Shield, title: "Compliance-focused", desc: "Defensible data that stands up to EPA Victoria and other regulators." },
+  { icon: CheckCircle2, title: "Local knowledge", desc: "We know Victoria's regulations, catchments and conditions, and we've worked interstate and in New Zealand too." },
+];
+
+const TEAM = [
+  {
+    name: "Kahn Vincent",
+    role: "Managing Director and Principal Environmental Consultant",
+    bio: "Kahn has led CTS for over 20 years and has more than 25 years' experience in water, wastewater, groundwater, contaminated land and environmental compliance, and is hands-on in the field. Qualifications include a Bachelor of Science (Aquatic Science), a Bachelor of Applied Science (Environmental Management), a Diploma of Work Health and Safety, a Remote Pilot Licence and an AMSA Coxswain Grade 1 certificate. Kahn is an approved Legionella Risk Management Plan auditor with the Department of Health (Victoria).",
+  },
+  {
+    name: "Dr Tim Tutt",
+    role: "Consultant",
+    bio: "Tim is an environmental engineer with a PhD in environmental remediation and 10 years of part-time lecturing in the sciences at Deakin University, including water quality and ecological health. Tim is known for finding realistic, practical solutions and consults to CTS Environmental as needed.",
+  },
 ];
 
 const DOMAINS = [
@@ -70,12 +83,13 @@ function AboutHero() {
         <Reveal>
           <div className="label" style={{ marginBottom: "1rem" }}>Who We Are</div>
           <h1 style={{ color: "#f9fafb", marginBottom: "1.5rem" }}>
-            Environmental partners,<br />
-            <span className="gradient-text">grounded in the field.</span>
+            Meet the team<br />
+            <span className="gradient-text">behind CTS.</span>
           </h1>
           <p style={{ color: "#cbd5e1", fontSize: "1.2rem", maxWidth: "680px", margin: "0 auto", lineHeight: 1.7 }}>
-            A Geelong-based, employee-owned consultancy delivering practical, field-based
-            environmental, hygiene and spatial services across Australia and New Zealand.
+            We&apos;re a small, employee-owned consultancy in Geelong. Since 2004 we&apos;ve been out in the
+            field helping clients across Victoria (and on projects interstate and in New Zealand)
+            understand their sites and meet their obligations.
           </p>
         </Reveal>
       </div>
@@ -95,7 +109,7 @@ export default function AboutPage() {
             {STATS.map((s, i) => (
               <Reveal key={s.label} delay={i * 0.08} y={20}>
                 <div style={{ fontSize: "2.75rem", fontWeight: 700, fontFamily: "var(--font-heading)", color: "#4ade80", lineHeight: 1, marginBottom: "0.5rem" }}>
-                  <CountUp end={s.end} suffix={s.suffix} />
+                  {s.end === undefined ? s.text : <CountUp end={s.end} suffix={s.suffix} />}
                 </div>
                 <div style={{ fontSize: "0.8rem", color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 500 }}>
                   {s.label}
@@ -115,23 +129,18 @@ export default function AboutPage() {
                 Our Approach
               </div>
               <h2 style={{ color: "#0f172a", marginBottom: "1.5rem" }}>
-                Practical field capability. Clear technical advice.
+                Practical site engagement. Clear technical advice.
               </h2>
               <div style={{ color: "#475569", lineHeight: 1.8, display: "flex", flexDirection: "column", gap: "1rem", fontSize: "1.02rem" }}>
                 <p>
-                  CTS Environmental Pty. Ltd. brings together field capability, sound technical
-                  interpretation and concise reporting to deliver fit-for-purpose outcomes — without
-                  unnecessary complexity.
+                  We combine hands-on fieldwork with sound technical interpretation and
+                  straightforward reporting, so you know what we found, what it means and what to
+                  do next.
                 </p>
                 <p>
-                  With more than 50 years of experience and over 1,000 projects completed, we help
-                  clients understand site conditions, identify risks, meet regulatory and approval
-                  obligations, and make informed decisions based on reliable data.
-                </p>
-                <p>
-                  Our work suits industrial, commercial, infrastructure, waste, water, land
-                  development and resource recovery sites — wherever environmental performance,
-                  worker safety and compliance need to be understood and managed.
+                  Over 20 years and 1,000+ projects have taught us that the best results start with
+                  listening. Our work involves industrial, commercial, infrastructure, waste, marine
+                  and fresh water, land development and resource recovery sites.
                 </p>
               </div>
               <Link href="/services" className="btn-primary" style={{ marginTop: "2rem" }}>
@@ -189,13 +198,36 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Team */}
+      <section className="dark-section" style={{ background: "var(--dark-bg)", padding: "0 0 7rem" }}>
+        <div className="section-container">
+          <Reveal>
+            <div style={{ textAlign: "center", marginBottom: "3.5rem" }}>
+              <div className="label" style={{ marginBottom: "0.75rem" }}>Our People</div>
+              <h2 style={{ color: "#f9fafb" }}>Meet the team</h2>
+            </div>
+          </Reveal>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: "1.5rem" }}>
+            {TEAM.map((m, i) => (
+              <Reveal key={m.name} delay={i * 0.1} y={30}>
+                <div className="glass" style={{ padding: "2rem", height: "100%", borderRadius: "14px" }}>
+                  <h3 style={{ color: "#f9fafb", fontSize: "1.25rem", marginBottom: "0.25rem" }}>{m.name}</h3>
+                  <p style={{ color: "#4ade80", fontSize: "0.85rem", marginBottom: "1rem" }}>{m.role}</p>
+                  <p style={{ color: "#9ca3af", fontSize: "0.95rem", lineHeight: 1.7 }}>{m.bio}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Domains — dark with imagery */}
       <section className="dark-section" style={{ background: "#0a0c0f", padding: "0 0 7rem" }}>
         <div className="section-container">
           <Reveal>
             <div style={{ textAlign: "center", marginBottom: "3.5rem" }}>
               <div className="label" style={{ marginBottom: "0.75rem" }}>What We Cover</div>
-              <h2 style={{ color: "#f9fafb" }}>Three domains, one team</h2>
+              <h2 style={{ color: "#f9fafb" }}>Multiple services, one team</h2>
             </div>
           </Reveal>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "1.5rem" }}>
@@ -241,7 +273,7 @@ export default function AboutPage() {
             </h2>
             <p style={{ color: "#9ca3af", maxWidth: "600px", margin: "0 auto 2rem", fontSize: "1.05rem" }}>
               Talk to our team about environmental compliance, monitoring, investigation or
-              emergency field response.
+              urgent field response.
             </p>
             <Link href="/contact" className="btn-primary">
               Contact Our Team <ArrowRight size={18} />

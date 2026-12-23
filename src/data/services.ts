@@ -54,7 +54,7 @@ export const servicesData: Service[] = [
     shortDesc:
       "Sampling, monitoring and reporting across surface water, wastewater, lagoons, storages and discharge environments.",
     description:
-      "CTS delivers water and wastewater monitoring to support environmental monitoring, treatment performance assessment, licence compliance, operational management and receiving environment protection — across wastewater systems, lagoons, process waters, industrial sites, landfills, resource recovery facilities, stormwater systems, drains, wetlands, dams and surface water environments. We apply a scientifically grounded approach to collecting reliable field data, interpret results within the appropriate regulatory and operational context, and deliver clear, concise reporting. Services can be tailored as a one-off assessment, a routine compliance program or a targeted investigation.",
+      "Whether it's a wastewater lagoon, a stormwater drain or a licensed discharge point, we'll collect reliable field data, explain what it means in your regulatory context and report it clearly. We can run a one-off assessment, a routine compliance program or a targeted investigation, whichever suits your site.",
     subServices: [
       { name: "Water Quality Assessment", desc: "Assessment of surface water, wastewater and process water quality to determine condition, performance and environmental risk." },
       { name: "Wastewater Monitoring", desc: "Monitoring of ponds, lagoons, treatment systems and discharge points to assess performance, compliance and operational trends." },
@@ -80,7 +80,7 @@ export const servicesData: Service[] = [
     shortDesc:
       "Groundwater investigation, bore installation and monitoring to understand levels, quality and contaminant movement.",
     description:
-      "CTS provides groundwater and hydrogeological services to support site investigations, monitoring programs, bore network development, compliance obligations and long-term environmental management — particularly for landfills, industrial facilities, contaminated land, wastewater systems, resource recovery operations and infrastructure projects. We help clients understand groundwater levels, water quality, flow direction, hydraulic connectivity, potential contaminant migration and change over time, combining practical field capability with scientifically informed interpretation and clear reporting.",
+      "We design, install and monitor bore networks, track groundwater levels and quality, and explain what the results mean, particularly for landfills, industrial facilities, contaminated land and infrastructure projects. Recent work includes closed landfill monitoring and management for local government.",
     subServices: [
       { name: "Groundwater Assessment", desc: "Assessment of groundwater quality, levels, site conditions and potential environmental or operational impacts." },
       { name: "Groundwater Bore Installation", desc: "Design and installation of monitoring bore networks to support groundwater investigation, sampling and long-term monitoring." },
@@ -106,7 +106,7 @@ export const servicesData: Service[] = [
     shortDesc:
       "Field-based flow, level and hydrological measurement for operational, environmental and compliance purposes.",
     description:
-      "CTS provides hydrometry and water measurement services to generate reliable, scientifically defensible data for operational, environmental and compliance purposes — across waterways, drains, channels, storages, lagoons, treatment systems, wetlands, dams and stormwater systems. Accurate water measurement helps clients understand flow behaviour, water levels, system performance and change over time, supporting environmental assessment, water balance calculations, treatment review, flood and drainage studies and compliance reporting.",
+      "We measure flow and water levels in channels, drains, storages and waterways, so you can check system performance, support water balances and keep on top of compliance reporting.",
     subServices: [
       { name: "Flow Monitoring", desc: "Measurement of flow rates in channels, drains and waterways to support hydrological assessment and water management." },
       { name: "Level Monitoring", desc: "Monitoring of water levels and gauge installations in storages, lagoons, drains and natural water systems." },
@@ -132,7 +132,7 @@ export const servicesData: Service[] = [
     shortDesc:
       "Bathymetric and hydrographic surveys mapping underwater terrain, sediment and storage capacity.",
     description:
-      "CTS provides bathymetric and hydrographic survey services for lakes, lagoons, dams, waterways, ports, channels and storages. These services support accurate mapping of underwater features and assist with sediment assessment, dredging and desludging planning, asset management, storage capacity assessment, environmental studies and long-term waterbody management. We apply appropriate survey methods and data processing workflows to produce depth profiles, bed level models, contour plans, volume calculations and clear technical reports.",
+      "We map the bed of dams, lagoons, lakes, waterways and storages to measure depth, sediment and volume. It's useful for dredging or desludging plans, storage capacity checks and asset management. Surveys are led by a licensed coxswain.",
     subServices: [
       { name: "Bathymetric Surveys", desc: "Mapping of underwater terrain and depth profiles to define bed levels, storage geometry and submerged conditions." },
       { name: "Hydrographic Surveys", desc: "Survey of aquatic environments and submerged conditions to support asset management, dredging and environmental assessment." },
@@ -190,7 +190,7 @@ export const servicesData: Service[] = [
     shortDesc:
       "Exposure monitoring, hazard identification and risk assessment to manage workplace health and safety.",
     description:
-      "CTS provides occupational hygiene and risk management services to help clients identify, assess and manage workplace health and safety risks using practical, evidence-based methods — across industrial facilities, construction sites, manufacturing, waste facilities, quarries and infrastructure projects. We focus on site-based assessment, reliable exposure data and clear interpretation to support safer operations, stronger hazard awareness and compliance with workplace health and safety obligations.",
+      "We measure what workers are exposed to, including airborne contaminants, noise and hazardous substances, and help you put sensible controls in place, with clear results and practical advice.",
     subServices: [
       { name: "Occupational Hygiene Assessment", desc: "Assessment of workplace exposure to physical, chemical and airborne hazards across operational environments." },
       { name: "Exposure Monitoring", desc: "Monitoring of airborne contaminants and worker exposure levels to assess health risks and control effectiveness." },
@@ -218,7 +218,7 @@ export const servicesData: Service[] = [
     shortDesc:
       "UAV survey and mapping for high-resolution imagery, terrain models, volumes and change detection.",
     description:
-      "CTS uses drone-based survey systems to deliver efficient, high-resolution spatial data capture for environmental, industrial and infrastructure projects. UAV surveying reduces field time, improves site coverage and provides accurate, up-to-date context for understanding ground conditions, assets, stockpiles, surface features and site change over time. Outputs support project planning, monitoring, mapping, technical reporting and clear communication with project teams, contractors and regulators.",
+      "Our licensed drone pilot captures high-resolution imagery and models of your site, so you can measure stockpiles and lagoons, track earthworks and see how a site changes over time, with less time on the ground.",
     subServices: [
       { name: "Drone Surveying", desc: "UAV-based surveying for rapid site coverage, efficient data capture and high-resolution spatial outputs." },
       { name: "Aerial Imagery", desc: "High-resolution aerial photography for mapping, inspection, condition assessment and project reporting." },
@@ -272,7 +272,7 @@ export const servicesData: Service[] = [
     shortDesc:
       "Soil and contaminated land investigation, sampling, validation and risk assessment.",
     description:
-      "CTS undertakes soil and contaminated land investigations to characterise site conditions, identify potential contamination risks and support informed decisions for development, compliance, property transactions, remediation and ongoing site management — for industrial properties, former agricultural land, service stations, landfills, waste and resource recovery facilities, infrastructure corridors and redevelopment sites. We focus on understanding contamination sources, migration pathways and sensitive receptors, defining the nature and extent of impacts, and providing practical, evidence-based recommendations.",
+      "Buying, selling, developing or remediating a site? We find out what's there, where it came from and where it could go, then give you practical advice on what to do next, from preliminary and detailed site investigations through to validation after clean-up.",
     subServices: [
       { name: "Soil Investigations", desc: "Assessment of soil quality, profile conditions and site characteristics to support environmental and development decisions." },
       { name: "Contaminated Land Investigations", desc: "Investigation of actual or potential contamination to identify sources, extent, pathways and potential site impacts." },

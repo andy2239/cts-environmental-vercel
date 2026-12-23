@@ -8,6 +8,7 @@ import { servicesData } from "@/data/services";
 import ScrollScrubFilm from "@/components/ScrollScrubFilm";
 import ParallaxVideo from "@/components/ParallaxVideo";
 import CountUp from "@/components/CountUp";
+import { PHONE, PHONE_HREF } from "@/data/contact";
 import { useLiteMedia, posterFor } from "@/components/useLiteMedia";
 import {
   Droplets,
@@ -148,7 +149,7 @@ function HeroSection({ onCategoryClick }: { onCategoryClick: (cat: CategoryKey) 
           transition={{ duration: 0.8, delay: 0.35 }}
           style={{ marginBottom: "1.5rem" }}
         >
-          Protecting Australia&apos;s{" "}
+          Protecting Victoria&apos;s{" "}
           <br />
           <span className="hero-keywords">
             <span
@@ -192,7 +193,7 @@ function HeroSection({ onCategoryClick }: { onCategoryClick: (cat: CategoryKey) 
             marginBottom: "2.5rem",
           }}
         >
-          Expert environmental consulting, monitoring, and compliance auditing services across Australia and New Zealand. Backed by 50+ years of technical experience.
+          Air, water and soil monitoring, investigation and compliance advice from a Geelong-based, employee-owned team. Operating since 2004, with more than 1,000 projects behind us.
         </motion.p>
 
         <motion.div
@@ -202,10 +203,10 @@ function HeroSection({ onCategoryClick }: { onCategoryClick: (cat: CategoryKey) 
           style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}
         >
           <Link href="/services" className="btn-primary">
-            Explore Our Services <ArrowRight size={18} />
+            See how we can help <ArrowRight size={18} />
           </Link>
-          <a href="tel:+61412603423" className="btn-outline">
-            <Phone size={18} /> Call Us Now
+          <a href={PHONE_HREF} className="btn-outline">
+            <Phone size={18} /> Call {PHONE}
           </a>
         </motion.div>
       </div>
@@ -286,10 +287,14 @@ function AboutStrip() {
                 style={{ width: "100%", maxWidth: "440px", height: "auto", display: "block", marginBottom: "1.75rem" }}
               />
               <p style={{ marginBottom: "1.5rem", color: "#d1d5db", lineHeight: 1.6 }}>
-                CTS Environmental Pty. Ltd. is a Geelong-based environmental consultancy
-                operating throughout Australia and New Zealand with a focus on Air, Water, Soil and OH&amp;S.
-                As an employee-owned organisation, we&apos;ve successfully completed over 1,000
-                projects for major industries, government agencies, and institutional facilities.
+                CTS Environmental is a Geelong-based, employee-owned consultancy that has been helping
+                businesses, councils and industry since 2004. Most of our work is across Victoria,
+                and we have also undertaken projects interstate and in New Zealand.
+              </p>
+              <p style={{ marginBottom: "1.5rem", color: "#d1d5db", lineHeight: 1.6 }}>
+                Led by Managing Director &amp; Principal Environmental Scientist Kahn Vincent, our team has
+                completed more than 1,000 projects across air, water, soil and workplace health and safety.
+                Because we&apos;re owned by the people doing the work, every project gets personal attention.
               </p>
 
               <div
@@ -303,8 +308,8 @@ function AboutStrip() {
                 }}
               >
                 <div>
-                  <div style={{ fontSize: "2.5rem", fontWeight: 700, color: "#4ade80", lineHeight: 1, fontFamily: "var(--font-heading)", marginBottom: "0.4rem" }}><CountUp end={50} suffix="+" /></div>
-                  <div style={{ fontSize: "0.85rem", color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 500 }}>Years Excellence</div>
+                  <div style={{ fontSize: "2.5rem", fontWeight: 700, color: "#4ade80", lineHeight: 1, fontFamily: "var(--font-heading)", marginBottom: "0.4rem" }}><CountUp end={20} suffix="+" /></div>
+                  <div style={{ fontSize: "0.85rem", color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 500 }}>Years Experience</div>
                 </div>
                 <div>
                   <div style={{ fontSize: "2.5rem", fontWeight: 700, color: "#0891b2", lineHeight: 1, fontFamily: "var(--font-heading)", marginBottom: "0.4rem" }}><CountUp end={1000} suffix="+" /></div>
@@ -353,8 +358,8 @@ function AboutStrip() {
                 }}
               >
                 <p style={{ fontSize: "0.875rem", color: "#e5e7eb" }}>
-                  <strong style={{ color: "#4ade80" }}>Servicing all of Australia and New Zealand</strong> — From
-                  regional areas to major cities
+                  <strong style={{ color: "#4ade80" }}>Geelong based, working across Victoria</strong> — with
+                  projects interstate and in New Zealand
                 </p>
               </div>
             </div>
@@ -417,11 +422,11 @@ function ServicesSection({
         <AnimatedSection style={{ textAlign: "center", marginBottom: "3rem" }}>
           <div className="label" style={{ marginBottom: "0.75rem" }}>Our Expertise</div>
           <h2 style={{ marginBottom: "1rem", color: "#f9fafb" }}>
-            Environmental <span className="gradient-text">Services</span>
+            How we can <span className="gradient-text">help</span>
           </h2>
           <p style={{ maxWidth: "560px", margin: "0 auto", color: "#9ca3af" }}>
-            Comprehensive environmental consulting across three core domains —
-            protecting air, water, soil, and workplace safety.
+            Practical, tailored monitoring, investigation and advice across air, water, soil and
+            workplace safety. Select a category to see our services.
           </p>
         </AnimatedSection>
 
@@ -675,10 +680,10 @@ function CTASection() {
         <AnimatedSection style={{ textAlign: "center", maxWidth: "680px", margin: "0 auto" }}>
           <div className="label" style={{ marginBottom: "0.75rem" }}>Work With Us</div>
           <h2 style={{ marginBottom: "1.5rem" }}>
-            Need Reliable <span className="gradient-text">Environmental Data?</span>
+            Got an environmental question <span className="gradient-text">or a deadline?</span>
           </h2>
           <p style={{ marginBottom: "1.5rem", fontSize: "1.0625rem" }}>
-            From heavy industry and petrochemical facilities to municipal councils and defence sites, CTS Environmental provides rapid-response environmental testing, compliance auditing, and continuous monitoring.
+            Whether you manage an industrial site, a council asset or a development, we&apos;ll work out what you need and give you a straightforward plan. We are adaptable and can respond when it&apos;s urgent.
           </p>
 
           {/* Industry tags */}
@@ -692,10 +697,10 @@ function CTASection() {
 
           <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
             <Link href="/contact" className="btn-primary">
-              Get in Touch <ArrowRight size={18} />
+              Request a quote <ArrowRight size={18} />
             </Link>
-            <a href="tel:+61412603423" className="btn-outline">
-              <Phone size={18} /> +61 412 603 423
+            <a href={PHONE_HREF} className="btn-outline">
+              <Phone size={18} /> Call {PHONE}
             </a>
           </div>
         </AnimatedSection>

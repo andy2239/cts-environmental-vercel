@@ -6,6 +6,7 @@ import { categoryColors } from "@/data/categories";
 import { ArrowLeft, CheckCircle2, Phone } from "lucide-react";
 import ServiceInfographic from "@/components/ServiceInfographic";
 import QuoteRequestForm from "@/components/QuoteRequestForm";
+import { PHONE, PHONE_HREF } from "@/data/contact";
 
 /* Search results show about 155 characters, so use the first sentence
    and trim it at a word boundary if it is still too long. */
@@ -135,7 +136,7 @@ export default async function ServicePage({ params }: { params: Promise<{ id: st
                             textShadow: "0 1px 10px rgba(0,0,0,0.8)"
                         }}
                     >
-                        {service.category} Division
+                        {service.id === "drone-mapping" ? "Survey & Mapping" : service.id === "occupational-hygiene" ? "Air & Workplace Health" : `${service.category} Division`}
                     </div>
                     <h1 style={{ color: "#f9fafb", textShadow: "0 2px 20px rgba(0,0,0,0.7)" }}>{service.title}</h1>
                     <p style={{ fontSize: "1.2rem", color: "#f1f5f9", fontWeight: 300, marginTop: "1rem", textShadow: "0 1px 10px rgba(0,0,0,0.6)" }}>
@@ -207,17 +208,17 @@ export default async function ServicePage({ params }: { params: Promise<{ id: st
                     >
                         <h3 style={{ marginBottom: "1rem", fontSize: "1.25rem", color: "var(--text-primary)" }}>Need this service?</h3>
                         <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem", marginBottom: "2rem", lineHeight: 1.6 }}>
-                            Our {service.category} experts are ready to assist with your next project. We supply precise data and actionable solutions.
+                            Tell us about your site and we&apos;ll explain how we&apos;d approach it. Call {PHONE} or request a quote.
                         </p>
 
                         <QuoteRequestForm serviceName={service.title} themeColor={themeColor} />
 
                         <a
-                            href="tel:+61412603423"
+                            href={PHONE_HREF}
                             className="btn-outline"
                             style={{ width: "100%", justifyContent: "center" }}
                         >
-                            <Phone size={18} /> Call us now
+                            <Phone size={18} /> Call {PHONE}
                         </a>
                     </div>
                 </div>

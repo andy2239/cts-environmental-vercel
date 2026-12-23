@@ -22,11 +22,11 @@ const SITE_URL = "https://www.ctsenvironmental.com.au";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "CTS Environmental | Air, Water & Soil Consultants | 24/7",
+    default: "CTS Environmental | Environmental Consultants, Geelong & Victoria",
     template: "%s | CTS Environmental",
   },
   description:
-    "CTS Environmental Pty. Ltd. — Geelong-based environmental consultancy providing air quality monitoring, water testing, soil remediation, and OH&S services across Australia and New Zealand. 50+ years, 1,000+ projects. Available 24/7.",
+    "Geelong-based, employee-owned environmental consultants. Air, water and soil monitoring, contaminated land, groundwater, drone survey and occupational hygiene across Victoria since 2004.",
   keywords: [
     "environmental consulting",
     "air quality monitoring",
@@ -47,14 +47,14 @@ export const metadata: Metadata = {
     locale: "en_AU",
     url: SITE_URL,
     siteName: "CTS Environmental",
-    title: "CTS Environmental | Air, Water & Soil Consultants",
+    title: "CTS Environmental | Environmental Consultants, Geelong & Victoria",
     description:
       "Geelong-based environmental consultancy for air, water, soil and occupational hygiene. Field monitoring, investigation and compliance reporting.",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "CTS Environmental — Air, Water, Soil" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "CTS Environmental | Air, Water & Soil Consultants",
+    title: "CTS Environmental | Environmental Consultants, Geelong & Victoria",
     description:
       "Geelong-based environmental consultancy for air, water, soil and occupational hygiene.",
     images: ["/og-image.jpg"],
@@ -70,7 +70,8 @@ const businessJsonLd = {
   url: SITE_URL,
   logo: `${SITE_URL}/logo-full.png`,
   image: `${SITE_URL}/og-image.jpg`,
-  telephone: "+61 412 603 423",
+  telephone: "1300 085 028",
+  taxID: "28 020 658 282",
   email: "sales@ctsenvironmental.com.au",
   address: {
     "@type": "PostalAddress",

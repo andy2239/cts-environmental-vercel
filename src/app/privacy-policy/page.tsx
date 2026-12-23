@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
+import { PHONE, ABN } from "@/data/contact";
 
 export const metadata: Metadata = {
     title: "Privacy Policy",
@@ -33,10 +34,10 @@ export default function PrivacyPolicyPage() {
 
                 <div style={{ color: "var(--text-secondary)", lineHeight: 1.8, fontSize: "1rem", marginBottom: "2rem" }}>
                     <p style={{ marginBottom: "1rem" }}>
-                        <strong>Last updated:</strong> March 30, 2026
+                        <strong>Last updated:</strong> 30 March 2026
                     </p>
                     <p style={{ marginBottom: "2rem" }}>
-                        CTS Environmental Pty. Ltd. ("we", "our", or "us") is committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy outlines how we collect, use, disclose, and protect your information when you visit our website or engage with our services.
+                        Your privacy matters to us. CTS Environmental Pty Ltd (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;us&rdquo;) takes care of the personal information you share with us. This policy explains what we collect, why, how we protect it and how you can ask to see or correct it.
                     </p>
                 </div>
 
@@ -63,7 +64,7 @@ export default function PrivacyPolicyPage() {
                         </p>
                         <ul style={{ marginLeft: "1.5rem", marginTop: "0.5rem" }}>
                             <li style={{ marginBottom: "0.5rem" }}>Provide and deliver the services you request</li>
-                            <li style={{ marginBottom: "0.5rem" }}>Respond to your inquiries and communications</li>
+                            <li style={{ marginBottom: "0.5rem" }}>Respond to your enquiries and communications</li>
                             <li style={{ marginBottom: "0.5rem" }}>Manage our client relationships and projects</li>
                             <li style={{ marginBottom: "0.5rem" }}>Improve our website and services</li>
                             <li style={{ marginBottom: "0.5rem" }}>Comply with legal and regulatory obligations</li>
@@ -75,7 +76,7 @@ export default function PrivacyPolicyPage() {
                     <h2 style={{ fontSize: "1.5rem", marginBottom: "1.5rem", color: "var(--text-primary)" }}>3. Data Security</h2>
                     <div style={{ color: "var(--text-secondary)", marginBottom: "1.5rem", paddingLeft: "1rem", borderLeft: "2px solid var(--color-secondary)" }}>
                         <p style={{ marginBottom: "1rem" }}>
-                            We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, loss, misuse, disclosure, or alteration. This includes encryption, secure server hosting, and access controls.
+                            We implement appropriate technical and organisational measures to protect your personal information against unauthorised access, loss, misuse, disclosure, or alteration. This includes encryption, secure server hosting, and access controls.
                         </p>
                     </div>
                 </div>
@@ -84,7 +85,7 @@ export default function PrivacyPolicyPage() {
                     <h2 style={{ fontSize: "1.5rem", marginBottom: "1.5rem", color: "var(--text-primary)" }}>4. Data Retention</h2>
                     <div style={{ color: "var(--text-secondary)", marginBottom: "1.5rem", paddingLeft: "1rem", borderLeft: "2px solid var(--color-secondary)" }}>
                         <p style={{ marginBottom: "1rem" }}>
-                            We retain your personal information only for as long as necessary to fulfill the purposes outlined in this policy, unless a longer retention period is required or permitted by law. Client data is retained for the duration of our business relationship plus applicable statutory retention periods.
+                            We retain your personal information only for as long as necessary to fulfil the purposes outlined in this policy, unless a longer retention period is required or permitted by law. Client data is retained for the duration of our business relationship plus applicable statutory retention periods.
                         </p>
                     </div>
                 </div>
@@ -98,10 +99,6 @@ export default function PrivacyPolicyPage() {
                         <ul style={{ marginLeft: "1.5rem", marginTop: "0.5rem" }}>
                             <li style={{ marginBottom: "0.5rem" }}>Access your personal information</li>
                             <li style={{ marginBottom: "0.5rem" }}>Request correction of inaccurate information</li>
-                            <li style={{ marginBottom: "0.5rem" }}>Request deletion of your information</li>
-                            <li style={{ marginBottom: "0.5rem" }}>Restrict processing of your information</li>
-                            <li style={{ marginBottom: "0.5rem" }}>Object to processing of your information</li>
-                            <li style={{ marginBottom: "0.5rem" }}>Withdraw consent where processing is based on consent</li>
                         </ul>
                         <p style={{ marginTop: "1rem" }}>
                             To exercise these rights, please contact us at <a href="mailto:sales@ctsenvironmental.com.au" style={{ color: "var(--color-secondary)", textDecoration: "underline" }}>sales@ctsenvironmental.com.au</a>.
@@ -122,7 +119,7 @@ export default function PrivacyPolicyPage() {
                             Email: <a href="mailto:sales@ctsenvironmental.com.au" style={{ color: "var(--color-secondary)", textDecoration: "underline" }}>sales@ctsenvironmental.com.au</a>
                         </p>
                         <p style={{ marginBottom: "0.5rem" }}>
-                            Phone: +61 412 603 423
+                            Phone: {PHONE}
                         </p>
                         <p style={{ marginBottom: "0.5rem" }}>
                             Address: 5-7 Brentwood Way, Waurn Ponds, Victoria 3216, Australia
@@ -131,7 +128,7 @@ export default function PrivacyPolicyPage() {
                             ACN: 113663522
                         </p>
                         <p>
-                            ABN: 28 020 658 282
+                            ABN: {ABN}
                         </p>
                     </div>
                 </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
+import { PHONE, PHONE_HREF } from "@/data/contact";
 
 const navLinks = [
     { href: "/", label: "Home" },
@@ -109,7 +110,7 @@ export default function Navbar() {
                             </Link>
                         ))}
                         <Link
-                            href="tel:+61412603423"
+                            href={PHONE_HREF}
                             style={{
                                 padding: "0.5rem 1.125rem",
                                 fontSize: "0.875rem",
@@ -125,7 +126,7 @@ export default function Navbar() {
                             }}
                         >
                             <Phone size={14} />
-                            +61 412 603 423
+                            {PHONE}
                         </Link>
                     </div>
 
@@ -178,7 +179,7 @@ export default function Navbar() {
                                 </motion.div>
                             ))}
                             <Link
-                                href="tel:+61412603423"
+                                href={PHONE_HREF}
                                 style={{
                                     marginTop: "1rem",
                                     padding: "0.75rem",
@@ -193,7 +194,7 @@ export default function Navbar() {
                                     gap: "0.375rem",
                                 }}
                             >
-                                <Phone size={14} /> Call Now — 24/7
+                                <Phone size={14} /> Call {PHONE}
                             </Link>
                         </motion.div>
                     )}

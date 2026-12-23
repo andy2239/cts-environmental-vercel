@@ -7,6 +7,7 @@ import Link from "next/link";
 import { categoryColors } from "@/data/categories";
 import { servicesData } from "@/data/services";
 import { useLiteMedia, posterFor } from "@/components/useLiteMedia";
+import { PHONE } from "@/data/contact";
 
 /* ────────── DATA ────────── */
 
@@ -95,7 +96,7 @@ export default function ServicesPage() {
                             transition={{ duration: 0.8 }}
                             style={{ marginBottom: "1rem", color: "var(--text-primary)" }}
                         >
-                            Our Services
+                            How we can help
                         </motion.h1>
                         <motion.p
                             initial={{ opacity: 0, y: 30 }}
@@ -103,8 +104,9 @@ export default function ServicesPage() {
                             transition={{ duration: 0.8, delay: 0.1 }}
                             style={{ color: "var(--text-secondary)", fontSize: "1.1rem", maxWidth: "600px", margin: "0 auto" }}
                         >
-                            Comprehensive environmental consulting across our Water, Air and Soil domains.
-                            Select a category below to explore our capabilities.
+                            Every site is different, so we shape our services around yours: a one-off assessment, a
+                            regular monitoring program or something in between. Choose a category to see what&apos;s
+                            included, or call us and we&apos;ll point you in the right direction.
                         </motion.p>
                     </div>
 
@@ -239,7 +241,7 @@ export default function ServicesPage() {
                     {/* Bottom CTA */}
                     <div style={{ textAlign: "center", marginTop: "6rem" }}>
                         <p style={{ color: "var(--text-secondary)", marginBottom: "1.5rem" }}>
-                            Need a service not listed here? We offer bespoke environmental solutions.
+                            Not sure what you need, or don&apos;t see it here? Give us a call on {PHONE} and we&apos;ll help you work out the right starting point.
                         </p>
                         <Link href="/contact" className="btn-primary">
                             Contact Us to Discuss <ArrowRight size={18} />

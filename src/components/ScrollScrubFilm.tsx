@@ -18,9 +18,9 @@ const FRAME_COUNT = 120;
 const framePath = (i: number) => `/frames/descent/f_${String(i + 1).padStart(4, "0")}.jpg`;
 
 const DOMAINS = [
-  { key: "air", Icon: Wind, color: "#38bdf8", title: "Air", line: "Emissions, dust, odour & noise" },
-  { key: "water", Icon: Droplets, color: "#0891b2", title: "Water", line: "Monitoring, compliance & survey" },
-  { key: "soil", Icon: Mountain, color: "#a16207", title: "Soil", line: "Contamination & land assessment" },
+  { key: "air", Icon: Wind, color: "#38bdf8", title: "Air", line: "Dust, odour, noise & workplace exposure" },
+  { key: "water", Icon: Droplets, color: "#0891b2", title: "Water", line: "Marine & freshwater monitoring, compliance & survey" },
+  { key: "soil", Icon: Mountain, color: "#a16207", title: "Soil", line: "Contamination, survey & land assessment" },
 ];
 
 export default function ScrollScrubFilm() {
